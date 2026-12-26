@@ -1,0 +1,10 @@
+requests
+pandas
+pyarrow
+python-dotenv
+snowflake-connector-python[pandas]
+dbt-snowflake
+statsmodels
+streamlit
+plotly
+anthropic
