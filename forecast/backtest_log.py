@@ -19,7 +19,7 @@ series = df.set_index("month")["actual"].astype(float).asfreq("MS")
 series = series["2015-01-01":]
 
 
-def wape(actual, forecast)
+def wape(actual, forecast):
     return 100 * (actual - forecast).abs().sum() / actual.sum()
 
 
