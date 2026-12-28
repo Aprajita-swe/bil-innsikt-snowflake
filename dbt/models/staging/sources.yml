@@ -1,0 +1,6 @@
+sources:
+  - name: raw
+    database: BIL_INNSIKT
+    schema: RAW
+    tables:
+      - name: ssb_14020_first_reg

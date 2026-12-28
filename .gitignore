@@ -4,3 +4,4 @@ __pycache__/
 .idea/
 dbt/target/
 dbt/logs/
+dbt/.user.yml

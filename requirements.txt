@@ -3,8 +3,10 @@ pandas
 pyarrow
 python-dotenv
 snowflake-connector-python[pandas]
-dbt-snowflake
 statsmodels
 streamlit
 plotly
 anthropic
+dbt-core==1.12.8
+dbt-snowflake==1.12.6
+matplotlib

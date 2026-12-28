@@ -1,0 +1,4 @@
+name: bil_innsikt
+version: "1.0"
+profile: bil_innsikt
+model-paths: ["models"]

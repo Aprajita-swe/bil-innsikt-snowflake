@@ -1,0 +1,28 @@
+models:
+  - name: stg_registrations
+    columns:
+      - name: month
+        data_tests:
+          - not_null
+      - name: registration_type
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['New', 'Used import']
+      - name: fuel_type
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Electric', 'Fossil', 'Hybrid', 'Other']
+
+  - name: ev_share_monthly
+    columns:
+      - name: month
+        data_tests:
+          - not_null
+          - unique
+      - name: new_electric
+        data_tests:
+          - not_null
