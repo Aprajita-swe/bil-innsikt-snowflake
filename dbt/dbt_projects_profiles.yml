@@ -1,0 +1,10 @@
+bil_innsikt:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      role: ACCOUNTADMIN
+      warehouse: COMPUTE_WH
+      database: BIL_INNSIKT
+      schema: DBT_DEV
+      threads: 4
