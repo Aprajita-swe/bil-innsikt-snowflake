@@ -26,7 +26,7 @@ settings = dict(
     seasonal="mul", seasonal_periods=12,
 )
 
-# Version A: normal car numbers.
+ #Version A: normal car numbers.
 # Learning note: this gave a ConvergenceWarning, which means the search
 # for the best settings stopped too early.
 model_a = ExponentialSmoothing(series, **settings).fit()
@@ -46,26 +46,26 @@ print("B converged:", model_b.mle_retvals.success, "| total:", forecast_b.sum())
 
 # Version C: thousands of cars, with another search method.
 # Learning note: A and B did not converge and gave different totals.
-#model_c = ExponentialSmoothing(series / 1000, **settings).fit(
-#    method="Powell",
-#    minimize_kwargs={"options": {"maxiter": 5000}},
-#)
-#forecast_c = (model_c.forecast(12) * 1000).round()
-#print("C converged:", model_c.mle_retvals.success, "| total:", forecast_c.sum())
+model_c = ExponentialSmoothing(series / 1000, **settings).fit(
+    method="Powell",
+    minimize_kwargs={"options": {"maxiter": 5000}},
+)
+forecast_c = (model_c.forecast(12) * 1000).round()
+print("C converged:", model_c.mle_retvals.success, "| total:", forecast_c.sum())
 
 # Typical mistake on the training months, in cars. Lower = better search.
-#n = len(series)
-#print("A typical mistake:", round((model_a.sse / n) ** 0.5))
-#print("B typical mistake:", round((model_b.sse / n) ** 0.5 * 1000))
-#print("C typical mistake:", round((model_c.sse / n) ** 0.5 * 1000))
+n = len(series)
+print("A typical mistake:", round((model_a.sse / n) ** 0.5))
+print("B typical mistake:", round((model_b.sse / n) ** 0.5 * 1000))
+print("C typical mistake:", round((model_c.sse / n) ** 0.5 * 1000))
 
 # We save and draw version C
-#forecast = forecast_c
+forecast = forecast_c
 
 # Learning note: version C (method="Powell") converged, but gave
 # negative cars and the largest mistake, so it was removed.
 
-# Version D: the model learns from log(cars). exp() changes it back.
+ #Version D: the model learns from log(cars). exp() changes it back.
 # Learning note: with logs, season is "add", and cars can't be negative.
 log_series = np.log(series)
 log_settings = dict(
@@ -90,6 +90,7 @@ forecast = forecast_d
 
 # 3. save the numbers
 forecast.rename("forecast").to_csv("forecast/ev_forecast.csv", index_label="month")
+print("Version D (ETS on log):")
 print(forecast.to_string())
 print(f"Total 12 months: {forecast.sum():,.0f} cars")
 
